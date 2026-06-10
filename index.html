@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图片替换合成工具</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>图片替换 · 合成下载</h1>
+      <p class="subtitle">上传大图与小图，自动圆角 + 描边，导出 PNG</p>
+    </header>
+
+    <main class="layout">
+      <!-- 预览区 -->
+      <section class="preview-pane">
+        <div class="canvas-wrap">
+          <canvas id="stage"></canvas>
+        </div>
+      </section>
+
+      <!-- 控制区 -->
+      <section class="control-pane">
+        <!-- 大图 -->
+        <div class="slot" data-slot="big">
+          <div class="slot-head">
+            <span class="slot-title">大图（背景卡）</span>
+            <span class="slot-meta">描边 5px · 圆角</span>
+          </div>
+          <div class="slot-body">
+            <div class="thumb" id="thumb-big">
+              <span class="thumb-empty">未上传</span>
+            </div>
+            <div class="slot-actions">
+              <label class="btn btn-primary">
+                上传大图
+                <input type="file" accept="image/*" id="file-big" hidden />
+              </label>
+              <button class="btn btn-ghost" id="del-big" disabled>删除</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 小图 -->
+        <div class="slot" data-slot="small">
+          <div class="slot-head">
+            <span class="slot-title">小图（左上角）</span>
+            <span class="slot-meta">描边 2px · 圆角</span>
+          </div>
+          <div class="slot-body">
+            <div class="thumb" id="thumb-small">
+              <span class="thumb-empty">未上传</span>
+            </div>
+            <div class="slot-actions">
+              <label class="btn btn-primary">
+                上传小图
+                <input type="file" accept="image/*" id="file-small" hidden />
+              </label>
+              <button class="btn btn-ghost" id="del-small" disabled>删除</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="download-row">
+          <button class="btn btn-download" id="download" disabled>下载 PNG</button>
+          <p class="hint" id="hint">两张图都上传后即可下载</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
